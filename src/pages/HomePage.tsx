@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ClipboardCheck,
-  LockKeyhole,
   MessageCircle,
   Minus,
   Plus,
@@ -53,7 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
       <section
         id="top"
         aria-labelledby="hero-title"
-        className="relative mx-auto grid w-[min(1240px,calc(100%-32px))] items-center gap-8 overflow-x-clip pb-12 pt-8 sm:w-[min(1240px,calc(100%-64px))] sm:gap-10 sm:pb-14 sm:pt-12 md:min-h-[620px] md:grid-cols-[0.98fr_1.02fr] md:gap-14 md:pb-16 md:pt-14 lg:w-[min(1240px,calc(100%-96px))] lg:gap-20"
+        className="relative mx-auto grid w-[min(1240px,calc(100%-32px))] items-center gap-8 overflow-x-clip pb-12 pt-8 sm:w-[min(1240px,calc(100%-64px))] sm:gap-10 sm:pb-14 sm:pt-12 md:min-h-[620px] md:grid-cols-[0.98fr_1.02fr] md:gap-14 md:pb-16 md:pt-4 lg:w-[min(1240px,calc(100%-96px))] lg:gap-20"
       >
         <div className="relative z-10 max-w-[590px]">
           {/* <p className="mb-5 flex items-center gap-2.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#655a59]">
@@ -139,7 +138,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
           </div>
         </div>
 
-        <div
+        {/* <div
           aria-hidden="true"
           className="col-span-full mt-1 flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#655a59] sm:mt-2"
         >
@@ -147,24 +146,44 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
           <span className="inline-block h-px w-12 bg-[#f20a55] sm:w-16" />
           <span>Hear it</span>
           <span className="ml-1 text-sm text-[#f20a55]">✳</span>
-        </div>
+        </div> */}
       </section>
 
-      {/* Tilted Raspberry Ticker */}
+      {/* Tilted Raspberry Ticker with 3D Avatars */}
       <div
         aria-label="Message, listen, connect"
-        className="mb-16 mt-2 w-full -rotate-[1.2deg] scale-[1.02] overflow-hidden bg-[#f20a55] py-3.5 text-white sm:mb-20"
+        className="mb-10 mt-2 w-full -rotate-[1.2deg] scale-[1.02] overflow-hidden bg-[#f20a55] py-3 text-white shadow-[0_14px_30px_-14px_rgba(242,10,85,0.45)] sm:mb-12 sm:py-3.5"
       >
-        <div className="flex w-max animate-ticker items-center gap-8 font-display text-sm font-extrabold tracking-[0.015em] sm:text-base">
+        <div className="flex w-max animate-ticker items-center gap-6 font-display text-sm font-extrabold tracking-[0.015em] sm:gap-8 sm:text-base">
           {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
-            (word, idx) => (
-              <React.Fragment key={`${word}-${idx}`}>
-                <span>{word}</span>
-                <i aria-hidden="true" className="not-italic text-[#f5d64a]">
-                  ✳
-                </i>
-              </React.Fragment>
-            )
+            (word, idx) => {
+              const avatars = [
+                '/images/avatar-3d-chat.jpg',
+                '/images/avatar-3d-audio.jpg',
+                '/images/avatar-3d-video.jpg',
+                '/images/avatar-3d-extra.jpg',
+              ];
+              const avatarSrc = avatars[idx % avatars.length];
+              const tilt = idx % 2 === 0 ? '-rotate-6' : 'rotate-6';
+              return (
+                <React.Fragment key={`${word}-${idx}`}>
+                  <span className="inline-flex items-center gap-3.5">
+                    <img
+                      src={avatarSrc}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-9 w-9 shrink-0 rounded-full border-2 border-[#f5d64a] bg-[#f7f3e9] object-cover object-top shadow-md sm:h-10 sm:w-10 ${tilt}`}
+                    />
+                    <span>{word}</span>
+                  </span>
+                  <i aria-hidden="true" className="not-italic text-[#f5d64a]">
+                    ✳
+                  </i>
+                </React.Fragment>
+              );
+            }
           )}
         </div>
       </div>
@@ -174,94 +193,124 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
         <section
           id="ways"
           aria-labelledby="ways-title"
-          className="mx-auto w-[min(1240px,calc(100%-40px))] pb-20 pt-2 sm:w-[min(1240px,calc(100%-64px))] sm:pb-28 lg:w-[min(1240px,calc(100%-96px))]"
+          className="mx-auto w-[min(1240px,calc(100%-40px))] pb-14 pt-2 sm:w-[min(1240px,calc(100%-64px))] sm:pb-16 lg:w-[min(1240px,calc(100%-96px))] lg:pb-20"
         >
-          <div className="mb-10 max-w-[670px]">
-            <p className="mb-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#655a59]">
-              Three ways to be there
-            </p>
-            <h2
-              id="ways-title"
-              className="mb-4 font-display text-[clamp(38px,5.4vw,68px)] font-bold leading-[1.04] tracking-[-0.06em] text-[#261e21]"
-            >
-              Choose what feels{' '}
-              <em className="font-serif font-normal not-italic text-[#f20a55]">like you.</em>
-            </h2>
-            <p className="max-w-[460px] text-sm leading-relaxed text-[#655a59] sm:text-base">
-              Start small, say hello out loud, or let a face say what words can't. The conversation can take its own shape.
-            </p>
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-[650px]">
+              {/* <p className="mb-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#655a59]">
+                Three ways to be there
+              </p> */}
+              <h2
+                id="ways-title"
+                className="mb-4 font-display text-[clamp(38px,5.4vw,68px)] font-bold leading-[1.04] tracking-[-0.06em] text-[#261e21]"
+              >
+                Choose what feels{' '}
+                <em className="font-serif font-normal not-italic text-[#f20a55]">like you.</em>
+              </h2>
+              <p className="max-w-[460px] text-sm leading-relaxed text-[#655a59] sm:text-base">
+                Start small, say hello out loud, or let a face say what words can't. The conversation can take its own shape.
+              </p>
+            </div>
+
+            {/* Real Human Community Avatar Strip */}
+            <div className="inline-flex items-center gap-3 self-start rounded-full border border-[#00a6a6]/25 bg-white/85 px-4 py-2 shadow-sm md:self-auto">
+              <div className="flex -space-x-2.5">
+                {['/images/avatar-3d-chat.jpg', '/images/avatar-3d-audio.jpg', '/images/avatar-3d-video.jpg', '/images/avatar-3d-extra.jpg'].map(
+                  (src, idx) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`JusMet community member ${idx + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-9 w-9 rounded-full border-2 border-white object-cover object-top shadow-sm"
+                    />
+                  )
+                )}
+              </div>
+              <div className="leading-tight">
+                <p className="font-display text-[11px] font-extrabold text-[#261e21]">
+                  Real voices &amp; faces
+                </p>
+                <p className="text-[10px] font-semibold text-[#006f73]">18+ verified space</p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {/* 01 Chat */}
-            <article className="group relative flex min-h-[260px] flex-col overflow-hidden rounded-xl bg-[#f5d64a] p-6 transition hover:-translate-y-1 sm:min-h-[291px]">
-              <div className="text-[9px] font-extrabold tracking-[0.12em] text-[#261e21]/70">
-                01 <span className="px-1 opacity-55">—</span> TYPE IT
+            <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#f5d64a] p-4 shadow-[0_14px_34px_-18px_rgba(38,30,33,0.28)] transition duration-300 hover:-translate-y-1.5">
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src="/images/way-chat-3d.jpg"
+                  alt="Smiling 3D avatar in teal sweater texting private messages with floating chat bubbles"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+                {/* <span className="absolute left-3 top-3 rounded-full bg-[#261e21]/85 px-3 py-1 text-[9px] font-extrabold tracking-[0.12em] text-[#f5d64a] backdrop-blur-sm">
+                  01 — TYPE IT
+                </span> */}
               </div>
-              <div
-                aria-hidden="true"
-                className="absolute right-6 top-11 grid h-10 w-[50px] place-items-center rounded-full border-2 border-[#261e21]"
-              >
-                <span className="-mt-1.5 text-xl tracking-[2px]">···</span>
-                <span className="absolute -bottom-0.5 left-2 h-2.5 w-2.5 rotate-45 bg-[#261e21]" />
-              </div>
-              <div className="mt-auto max-w-[295px]">
-                <h3 className="mb-2 font-display text-2xl font-bold tracking-[-0.05em] text-[#261e21]">
+              <div className="relative flex flex-1 flex-col px-2 pb-2 pt-5">
+                <h3 className="mb-1.5 font-display text-2xl font-bold tracking-[-0.04em] text-[#261e21]">
                   Private messages
                 </h3>
-                <p className="max-w-[275px] text-[13px] leading-[1.55] text-[#261e21]/80">
+                <p className="max-w-[290px] pr-8 text-[13px] leading-[1.6] text-[#261e21]/85">
                   Send a thought, share a little moment, and keep the conversation going in private chat.
                 </p>
+                <ArrowUpRight className="absolute bottom-1 right-1 h-5 w-5 text-[#261e21] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-              <ArrowUpRight className="absolute bottom-5 right-5 h-5 w-5 text-[#261e21] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </article>
 
             {/* 02 Audio */}
-            <article className="group relative flex min-h-[260px] flex-col overflow-hidden rounded-xl bg-[#a9e7db] p-6 transition hover:-translate-y-1 sm:min-h-[291px]">
-              <div className="text-[9px] font-extrabold tracking-[0.12em] text-[#261e21]/70">
-                02 <span className="px-1 opacity-55">—</span> SAY IT
+            <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#a9e7db] p-4 shadow-[0_14px_34px_-18px_rgba(0,111,115,0.28)] transition duration-300 hover:-translate-y-1.5">
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src="/images/way-audio-3d.jpg"
+                  alt="Smiling 3D avatar with earbuds talking on a live audio call with glowing soundwaves"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+                {/* <span className="absolute left-3 top-3 rounded-full bg-[#006f73]/90 px-3 py-1 text-[9px] font-extrabold tracking-[0.12em] text-white backdrop-blur-sm">
+                  02 — SAY IT
+                </span> */}
               </div>
-              <div
-                aria-hidden="true"
-                className="absolute right-6 top-11 flex h-12 w-14 items-center justify-center gap-1"
-              >
-                <span className="h-[18px] w-[3px] rounded-full bg-[#261e21]" />
-                <span className="h-[32px] w-[3px] rounded-full bg-[#261e21]" />
-                <span className="h-[43px] w-[3px] rounded-full bg-[#261e21]" />
-                <span className="h-[32px] w-[3px] rounded-full bg-[#261e21]" />
-                <span className="h-[18px] w-[3px] rounded-full bg-[#261e21]" />
-              </div>
-              <div className="mt-auto max-w-[295px]">
-                <h3 className="mb-2 font-display text-2xl font-bold tracking-[-0.05em] text-[#261e21]">
+              <div className="relative flex flex-1 flex-col px-2 pb-2 pt-5">
+                <h3 className="mb-1.5 font-display text-2xl font-bold tracking-[-0.04em] text-[#261e21]">
                   Real-time audio
                 </h3>
-                <p className="max-w-[275px] text-[13px] leading-[1.55] text-[#261e21]/80">
+                <p className="max-w-[290px] pr-8 text-[13px] leading-[1.6] text-[#261e21]/85">
                   Hear the pauses, the laughs, the little things a text can't quite carry.
                 </p>
+                <ArrowUpRight className="absolute bottom-1 right-1 h-5 w-5 text-[#261e21] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-              <ArrowUpRight className="absolute bottom-5 right-5 h-5 w-5 text-[#261e21] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </article>
 
             {/* 03 Video */}
-            <article className="group relative flex min-h-[260px] flex-col overflow-hidden rounded-xl bg-[#ff7159] p-6 transition hover:-translate-y-1 sm:min-h-[291px]">
-              <div className="text-[9px] font-extrabold tracking-[0.12em] text-[#261e21]/70">
-                03 <span className="px-1 opacity-55">—</span> SHOW UP
+            <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#ff7159] p-4 shadow-[0_14px_34px_-18px_rgba(247,8,77,0.26)] transition duration-300 hover:-translate-y-1.5">
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src="/images/way-video-3d.jpg"
+                  alt="Smiling 3D avatar waving cheerfully on a live smartphone video call"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+                {/* <span className="absolute left-3 top-3 rounded-full bg-[#261e21]/85 px-3 py-1 text-[9px] font-extrabold tracking-[0.12em] text-[#ffab9a] backdrop-blur-sm">
+                  03 — SHOW UP
+                </span> */}
               </div>
-              <div
-                aria-hidden="true"
-                className="absolute right-8 top-12 h-[34px] w-[42px] rounded-[10px] border-2 border-[#261e21]"
-              >
-                <span className="absolute left-[41px] top-[7px] h-0 w-0 border-y-[8px] border-l-[11px] border-y-transparent border-l-[#261e21]" />
-              </div>
-              <div className="mt-auto max-w-[295px]">
-                <h3 className="mb-2 font-display text-2xl font-bold tracking-[-0.05em] text-[#261e21]">
+              <div className="relative flex flex-1 flex-col px-2 pb-2 pt-5">
+                <h3 className="mb-1.5 font-display text-2xl font-bold tracking-[-0.04em] text-[#261e21]">
                   Real-time video
                 </h3>
-                <p className="max-w-[275px] text-[13px] leading-[1.55] text-[#261e21]/80">
+                <p className="max-w-[290px] pr-8 text-[13px] leading-[1.6] text-[#261e21]/85">
                   When you're ready, bring the conversation face to face, in real time.
                 </p>
+                <ArrowUpRight className="absolute bottom-1 right-1 h-5 w-5 text-[#261e21] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-              <ArrowUpRight className="absolute bottom-5 right-5 h-5 w-5 text-[#261e21] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </article>
           </div>
         </section>
@@ -271,18 +320,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
       <Reveal variant="zoom">
         <section
           aria-labelledby="rhythm-title"
-          className="overflow-hidden bg-[#cdebd9] px-6 py-16 sm:px-12 sm:py-20 lg:px-[max(48px,calc((100vw-1240px)/2))]"
+          className="overflow-hidden bg-[#cdebd9] px-6 py-14 sm:px-12 sm:py-16 lg:px-[max(48px,calc((100vw-1240px)/2))] lg:py-18"
         >
           <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-20">
-            <div className="relative mx-auto min-h-[300px] w-full max-w-[490px] sm:min-h-[360px]">
+            <div className="relative mx-auto flex w-full max-w-[490px] items-end justify-center">
               <img
-                src="/images/rhythm-call.jpg"
-                alt="Smiling person holding a smartphone on a relaxed call by a sunlit window"
-                className="h-[290px] w-full -rotate-[2deg] rounded-bl-[45%] rounded-br-[15px] rounded-tl-[15px] rounded-tr-[45%] object-cover shadow-[0_14px_32px_rgba(38,30,33,0.12)] sm:h-[345px]"
+                src="/images/rhythm-call-3d.png"
+                alt="Smiling 3D avatar holding a smartphone on a relaxed call with soundwaves"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-contain drop-shadow-[0_18px_28px_rgba(38,30,33,0.08)]"
               />
               <div
                 aria-hidden="true"
-                className="absolute right-4 -top-4 grid h-24 w-24 rotate-[8deg] place-content-center rounded-full bg-[#f20a55] text-center font-serif text-base italic leading-[1.05] text-white sm:right-6 sm:h-28 sm:w-28 sm:text-[19px]"
+                className="absolute right-2 top-0 grid h-20 w-20 rotate-[8deg] place-content-center rounded-full bg-[#f20a55] text-center font-serif text-sm italic leading-[1.05] text-white shadow-md sm:right-4 sm:h-24 sm:w-24 sm:text-base"
               >
                 easy
                 <br />
@@ -290,9 +341,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
               </div>
               <div
                 aria-hidden="true"
-                className="absolute -bottom-2 left-0 grid h-28 w-28 -rotate-[8deg] place-content-center rounded-full border border-[#261e21] bg-[#f7f3e9] text-center text-[8px] font-extrabold uppercase leading-[1.45] tracking-[0.1em] text-[#261e21] sm:h-32 sm:w-32 sm:text-[9px]"
+                className="absolute -bottom-2 left-0 grid h-24 w-24 -rotate-[8deg] place-content-center rounded-full border border-[#261e21] bg-[#f7f3e9] text-center text-[8px] font-extrabold uppercase leading-[1.45] tracking-[0.1em] text-[#261e21] shadow-sm sm:h-28 sm:w-28 sm:text-[9px]"
               >
-                <span className="text-xl leading-none text-[#f20a55]">✳</span>
+                <span className="text-lg leading-none text-[#f20a55]">✳</span>
                 make a little
                 <br />
                 space
@@ -334,7 +385,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
         <section
           id="care"
           aria-labelledby="care-title"
-          className="bg-[radial-gradient(ellipse_55%_65%_at_18%_25%,rgba(247,8,77,0.12),transparent_65%),linear-gradient(135deg,#ffe9f0_0%,#ffdce8_55%,#fff1f5_100%)] px-6 py-20 sm:px-12 sm:py-24 lg:px-[max(48px,calc((100vw-1240px)/2))]"
+          className="bg-[radial-gradient(ellipse_55%_65%_at_18%_25%,rgba(247,8,77,0.12),transparent_65%),linear-gradient(135deg,#ffe9f0_0%,#ffdce8_55%,#fff1f5_100%)] px-6 py-14 sm:px-12 sm:py-16 lg:px-[max(48px,calc((100vw-1240px)/2))] lg:py-18"
         >
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16 lg:gap-24">
             <div className="max-w-[450px]">
@@ -417,7 +468,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
         <section
           id="how-it-works"
           aria-labelledby="steps-title"
-          className="mx-auto w-[min(1240px,calc(100%-40px))] py-20 sm:w-[min(1240px,calc(100%-64px))] sm:py-24 lg:w-[min(1240px,calc(100%-96px))]"
+          className="mx-auto w-[min(1240px,calc(100%-40px))] py-14 sm:w-[min(1240px,calc(100%-64px))] sm:py-16 lg:w-[min(1240px,calc(100%-96px))] lg:py-18"
         >
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-[580px]">
@@ -494,7 +545,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
       <Reveal variant="zoom">
         <section
           aria-labelledby="trust-title"
-          className="bg-[#006f73] px-6 py-16 text-white sm:px-12 lg:px-[max(48px,calc((100vw-1240px)/2))]"
+          className="bg-[#006f73] px-6 py-12 text-white sm:px-12 sm:py-14 lg:px-[max(48px,calc((100vw-1240px)/2))] lg:py-16"
         >
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -556,22 +607,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
         <section
           id="before-you-explore"
           aria-labelledby="jusmet-explore-heading"
-          className="relative overflow-hidden bg-[radial-gradient(ellipse_55%_70%_at_15%_50%,rgba(0,166,166,0.12),transparent_65%),radial-gradient(ellipse_50%_65%_at_88%_30%,rgba(247,8,77,0.08),transparent_65%),linear-gradient(180deg,#eff8f7_0%,#f7f3e9_100%)] px-6 py-16 sm:px-12 sm:py-20 lg:px-[max(48px,calc((100vw-1240px)/2))]"
+          className="relative overflow-hidden bg-[radial-gradient(ellipse_55%_70%_at_15%_50%,rgba(0,166,166,0.12),transparent_65%),radial-gradient(ellipse_50%_65%_at_88%_30%,rgba(247,8,77,0.08),transparent_65%),linear-gradient(180deg,#eff8f7_0%,#f7f3e9_100%)] px-6 py-14 sm:px-12 sm:py-16 lg:px-[max(48px,calc((100vw-1240px)/2))] lg:py-18"
         >
           <div className="grid items-center gap-12 md:grid-cols-[0.6fr_1.4fr] lg:gap-20">
-            {/* Left Floating Seal */}
+            {/* Left 3D Safety Shield Avatar (transparent PNG) */}
             <div className="flex flex-col items-center">
-              <div className="relative mx-auto flex h-[196px] w-[196px] -rotate-[6deg] flex-col items-center justify-center gap-2.5 rounded-full border-[10px] border-white bg-gradient-to-br from-[#005f63] via-[#00a6a6] to-[#261e21] text-center text-white shadow-[0_0_0_2px_rgba(0,166,166,0.35),0_26px_55px_-12px_rgba(0,111,115,0.38)] sm:h-[224px] sm:w-[224px]">
-                <LockKeyhole size={32} className="text-[#f5d64a]" />
-                <span className="font-display text-base font-bold leading-[1.08] tracking-[0.06em] sm:text-lg">
-                  SAFE &amp;
-                  <br />
-                  18+ ONLY
-                </span>
+              <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[320px]">
+                <img
+                  src="/images/safety-shield-3d.png"
+                  alt="Smiling 3D avatar holding a glowing teal safety shield with padlock"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full object-contain drop-shadow-[0_20px_30px_rgba(0,111,115,0.16)]"
+                />
               </div>
-              <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#00a6a6]/30 bg-white/90 px-4 py-1.5 text-[10px] font-extrabold tracking-[0.1em] text-[#006f73] shadow-sm">
+              <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#00a6a6]/30 bg-white/95 px-4 py-1.5 text-[10px] font-extrabold tracking-[0.1em] text-[#006f73] shadow-sm">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#f7084d]" />
-                20–30 CALLS AUDITED DAILY
+                SAFE &amp; 18+ · 20–30 CALLS AUDITED DAILY
               </span>
             </div>
 
@@ -647,7 +699,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
         <section
           id="availability"
           aria-labelledby="availability-title"
-          className="relative overflow-hidden bg-[#f20a55] px-6 py-1 text-white sm:px-12 sm:py-10 lg:px-[max(48px,calc((100vw-1240px)/2))]"
+          className="relative overflow-hidden bg-[#f20a55] px-6 py-12 text-white sm:px-12 sm:py-14 lg:px-[max(48px,calc((100vw-1240px)/2))] lg:py-16"
         >
           <span
             aria-hidden="true"
@@ -781,12 +833,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
         <section
           id="faq"
           aria-labelledby="faq-title"
-          className="mx-auto grid w-[min(1240px,calc(100%-40px))] gap-10 py-20 sm:w-[min(1240px,calc(100%-64px))] sm:py-28 md:grid-cols-[0.75fr_1.25fr] md:gap-14 lg:w-[min(1240px,calc(100%-96px))] lg:gap-20"
+          className="mx-auto grid w-[min(1240px,calc(100%-40px))] gap-10 py-14 sm:w-[min(1240px,calc(100%-64px))] sm:py-16 md:grid-cols-[0.75fr_1.25fr] md:gap-14 lg:w-[min(1240px,calc(100%-96px))] lg:gap-20 lg:py-18"
         >
-          <div className="md:sticky md:top-10 md:self-start">
-            <p className="mb-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#655a59]">
+          <div className="md:sticky md:top-28 md:self-start">
+            {/* <p className="mb-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#655a59]">
               The short version
-            </p>
+            </p> */}
             <h2
               id="faq-title"
               className="mb-4 font-display text-[clamp(42px,5.2vw,68px)] font-bold leading-[1.04] tracking-[-0.06em] text-[#261e21]"
@@ -794,7 +846,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
               Good to{' '}
               <em className="font-serif font-normal not-italic text-[#f20a55]">know.</em>
             </h2>
-            <p className="text-sm text-[#655a59] sm:text-base">Clear answers, no big speech.</p>
+            {/* <p className="text-sm text-[#655a59] sm:text-base">Clear answers, no big speech.</p> */}
+
+            {/* Friendly 3D FAQ Avatar (true transparent PNG) */}
+            <div className="mt-5 hidden max-w-[265px] md:block">
+              <img
+                src="/images/faq-avatar-3d.png"
+                alt="Smiling JusMet 3D avatar gesturing toward the FAQ answers"
+                loading="lazy"
+                decoding="async"
+                className="aspect-square w-full object-contain drop-shadow-[0_18px_28px_rgba(38,30,33,0.08)]"
+              />
+            </div>
           </div>
 
           <div className="border-t border-[#261e21]/20">
@@ -837,7 +900,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onScrollToSectio
       <Reveal variant="zoom">
         <section
           aria-labelledby="closing-title"
-          className="relative mx-auto mb-14 flex min-h-[340px] w-[min(1240px,calc(100%-28px))] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#a9e7db] px-6 py-16 text-center sm:min-h-[382px] sm:w-[min(1240px,calc(100%-64px))] lg:w-[min(1240px,calc(100%-96px))]"
+          className="relative mx-auto mb-12 flex min-h-[280px] w-[min(1240px,calc(100%-28px))] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#a9e7db] px-6 py-12 text-center sm:min-h-[300px] sm:w-[min(1240px,calc(100%-64px))] sm:py-14 lg:w-[min(1240px,calc(100%-96px))]"
         >
           <span
             aria-hidden="true"
