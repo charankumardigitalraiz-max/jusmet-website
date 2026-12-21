@@ -21,6 +21,9 @@
   --animate-pop-in: pop-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-ticker: ticker 28s linear infinite;
   --animate-float: float-y 5s ease-in-out infinite;
+  --animate-siri-spin: siri-spin 4.5s linear infinite;
+  --animate-siri-spin-rev: siri-spin-rev 6s linear infinite;
+  --animate-siri-pulse: siri-pulse 2.8s ease-in-out infinite;
 }
 
 @keyframes page-in {
@@ -61,6 +64,42 @@
   }
   50% {
     transform: translateY(-8px);
+  }
+}
+
+@keyframes siri-spin {
+  from {
+    transform: rotate(0deg) scale(1.08);
+  }
+  to {
+    transform: rotate(360deg) scale(1.08);
+  }
+}
+
+@keyframes siri-spin-rev {
+  from {
+    transform: rotate(360deg) scale(1.15);
+  }
+  to {
+    transform: rotate(0deg) scale(1.15);
+  }
+}
+
+@keyframes siri-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 22px rgba(0, 166, 166, 0.55),
+      0 0 42px rgba(247, 8, 77, 0.35),
+      0 12px 28px rgba(38, 30, 33, 0.25);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 32px rgba(0, 166, 166, 0.78),
+      0 0 58px rgba(247, 8, 77, 0.55),
+      0 14px 32px rgba(38, 30, 33, 0.32);
   }
 }
 

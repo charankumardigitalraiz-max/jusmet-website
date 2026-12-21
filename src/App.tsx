@@ -1,5 +1,6 @@
 import Lenis from 'lenis';
 import { useEffect, useRef, useState } from 'react';
+import { FloatingQrButton } from './components/FloatingQrButton';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollProgress } from './components/ScrollProgress';
@@ -82,6 +83,7 @@ export function App() {
         {renderPage()}
       </div>
       <Footer onNavigate={navigate} onScrollToSection={scrollToSection} />
+      <FloatingQrButton />
     </div>
   );
 }
